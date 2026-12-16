@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:,">
+<title>ИИ-платформа для «Форварда»: варианты и бюджет</title>
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem('doc-theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0d0f12;
+    --surface: #15181d;
+    --surface-2: #1c2027;
+    --line: #272c34;
+    --line-strong: #383f4a;
+    --axis: #434b57;
+    --text: #e8eaed;
+    --text-2: #a7afbb;
+    --text-3: #838d9b;
+    --accent: #338ced;
+    --link: #7db4f5;
+    --bar: #338ced;
+    --tip-bg: #222831;
+    --shadow: 0 10px 28px rgba(0, 0, 0, .5);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --surface-2: #f1f3f6;
+    --line: #e2e6eb;
+    --line-strong: #cbd2da;
+    --axis: #b9c1cb;
+    --text: #171a1e;
+    --text-2: #56606d;
+    --text-3: #636d7a;
+    --accent: #257de0;
+    --link: #1b64be;
+    --bar: #257de0;
+    --tip-bg: #ffffff;
+    --shadow: 0 10px 28px rgba(20, 30, 45, .16);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    height: 52px; padding: 0 24px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .topbar-title { min-width: 0; font-size: 14px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .theme { flex: none; display: inline-flex; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+  .theme button {
+    padding: 4px 12px; border: 0; border-radius: 6px;
+    background: transparent; color: var(--text-2);
+    font: inherit; font-size: 13px; line-height: 1.4; cursor: pointer;
+  }
+  .theme button:hover { color: var(--text); }
+  .theme button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+  .shell { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 1196px; margin: 0 auto; padding: 0 24px; }
+  .toc { display: none; }
+  .doc { min-width: 0; max-width: 860px; padding: 44px 0 96px; }
+  @media (min-width: 1100px) {
+    .shell { grid-template-columns: 232px minmax(0, 1fr); column-gap: 56px; }
+    .toc { display: block; position: sticky; top: 52px; align-self: start; max-height: calc(100vh - 52px); overflow-y: auto; padding: 48px 0 32px; }
+  }
+  .toc-title { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+  .toc li { margin: 0; }
+  .toc a {
+    display: block; margin-left: -1px; padding: 6px 0 6px 14px;
+    border-left: 1px solid transparent;
+    font-size: 14px; line-height: 1.35; color: var(--text-2); text-decoration: none;
+  }
+  .toc a:hover { color: var(--text); }
+  .toc a.is-active { color: var(--text); border-left-color: var(--accent); }
+
+  .hero { padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+  .eyebrow, .kicker { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+  .kicker { margin-bottom: 6px; color: var(--link); }
+  h1 { margin: 0 0 14px; font-size: clamp(28px, 4.2vw, 42px); line-height: 1.15; font-weight: 700; letter-spacing: -.015em; }
+  .meta { margin: 0; font-size: 15px; color: var(--text-2); }
+
+  main section { margin-top: 44px; padding-top: 44px; border-top: 1px solid var(--line); }
+  .hero + section { margin-top: 0; padding-top: 40px; border-top: 0; }
+  h2 { margin: 0 0 16px; font-size: 26px; line-height: 1.2; font-weight: 700; letter-spacing: -.01em; }
+  h3 { margin: 30px 0 8px; font-size: 17px; line-height: 1.3; font-weight: 600; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--text-3); }
+  a { color: var(--link); text-underline-offset: 2px; }
+  strong { font-weight: 600; }
+  h1, h2, .option-name, .option-alt, .chart-title { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  .nw { white-space: nowrap; }
+  .small { font-size: 14px; color: var(--text-2); }
+
+  .options { margin: 20px 0 14px; }
+  .option { margin-bottom: 14px; padding: 18px 18px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .option-tag { margin: 0 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+  .option-name { margin: 0 0 16px; font-size: 17px; line-height: 1.3; font-weight: 600; }
+  .option-name a { color: inherit; text-decoration: none; }
+  .option-name a:hover { text-decoration: underline; }
+  .option-value { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; }
+  .option-value .approx { font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--text-2); }
+  .option-unit { margin: 4px 0 0; font-size: 14px; color: var(--text-2); }
+  .option-alt { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--text-2); }
+  .option dl { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; }
+  .option dt { margin-top: 10px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+  .option dt:first-of-type { margin-top: 0; }
+  .option dd { margin: 2px 0 0; }
+  @media (min-width: 821px) {
+    .options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; }
+    .option { display: grid; grid-template-rows: subgrid; grid-row: span 9; margin-bottom: 0; }
+    .option-value { align-self: end; }
+    .option dl { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+  }
+
+  .chart { position: relative; margin: 0 0 22px; padding: 18px 20px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .chart-title { margin: 0; font-size: 16px; font-weight: 600; }
+  .chart-sub { margin: 2px 0 12px; font-size: 14px; color: var(--text-2); }
+  .bar-row { display: grid; grid-template-columns: minmax(0, 236px) minmax(0, 1fr); column-gap: 16px; margin: 0 -8px; padding: 0 8px; border-radius: 8px; }
+  .bar-row:hover, .bar-row:focus-visible { background: var(--surface-2); }
+  .bar-label { align-self: center; padding: 8px 0; font-size: 14px; line-height: 1.3; }
+  .bar-plot { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 0; border-left: 1px solid var(--axis); }
+  .bar { flex: none; width: calc((100% - 150px) * var(--v)); min-width: 2px; height: 18px; background: var(--bar); border-radius: 0 4px 4px 0; }
+  .bar-row:hover .bar, .bar-row:focus-visible .bar { filter: brightness(1.14); }
+  .bar-value { font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .tip {
+    position: absolute; left: 0; top: 0; z-index: 5;
+    display: grid; gap: 2px; padding: 9px 12px;
+    background: var(--tip-bg); border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: var(--shadow);
+    font-size: 13px; line-height: 1.35; white-space: nowrap; pointer-events: none;
+  }
+  .tip[hidden] { display: none; }
+  .tip-value { font-size: 14px; font-weight: 600; }
+  .tip-name, .tip-note { color: var(--text-2); }
+  .chart details { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .chart summary { width: fit-content; font-size: 14px; color: var(--text-2); cursor: pointer; }
+  .chart summary:hover { color: var(--text); }
+  .chart details .tbl { margin: 12px 0 4px; }
+  @media (max-width: 640px) {
+    .bar-row { grid-template-columns: minmax(0, 1fr); }
+    .bar-label { padding: 8px 0 0; }
+    .bar-plot { padding: 5px 0 9px; border-left: 0; }
+  }
+
+  .facts { display: grid; grid-template-columns: repeat(4, auto); gap: 1px; margin: 0 0 22px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .facts > div { padding: 14px 16px; background: var(--surface); }
+  .facts dt { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+  .facts dd { margin: 4px 0 0; font-size: 15px; line-height: 1.35; font-weight: 600; }
+  @media (max-width: 720px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .tbl { margin: 14px 0 20px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+  th, td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  thead th { background: var(--surface-2); font-size: 13px; font-weight: 600; color: var(--text-2); }
+  tbody th { font-weight: 600; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  table.wide { min-width: 640px; }
+  table.mid { min-width: 520px; }
+  table.cmp, table.alt { table-layout: fixed; }
+  table.cmp th, table.cmp td, table.alt th, table.alt td { overflow-wrap: break-word; }
+  table.cmp thead th:first-child { width: 22%; }
+  table.alt thead th:first-child { width: 25%; }
+  table.alt thead th:nth-child(2) { width: 36%; }
+  .tbl.narrow { max-width: 460px; }
+
+  .note { margin: 18px 0; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+  .note p:last-child { margin-bottom: 0; }
+
+  .steps { list-style: none; counter-reset: step; margin: 20px 0 22px; padding: 0; }
+  .steps li { position: relative; counter-increment: step; margin: 0; padding: 3px 0 22px 50px; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0;
+    display: grid; place-items: center; width: 32px; height: 32px;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 50%;
+    font-size: 14px; font-weight: 600;
+  }
+  .steps li::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: 6px; width: 1px; background: var(--line); }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li:last-child::after { display: none; }
+
+  .sources { padding-left: 20px; }
+  .sources li { margin-bottom: 7px; overflow-wrap: anywhere; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  @page { margin: 16mm 14mm; }
+  @media print {
+    :root[data-theme] {
+      color-scheme: light;
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f1f3f6;
+      --line: #d9dee4;
+      --line-strong: #c2c9d2;
+      --axis: #9aa3ae;
+      --text: #111111;
+      --text-2: #4a535f;
+      --text-3: #5a6470;
+      --accent: #257de0;
+      --link: #111111;
+      --bar: #257de0;
+    }
+    body { font-size: 11pt; }
+    .topbar, .toc, .tip, .chart details { display: none !important; }
+    .shell { display: block; max-width: none; padding: 0; }
+    .doc { max-width: none; padding: 0; }
+    main section { margin-top: 22px; padding-top: 22px; }
+    h2, h3 { break-after: avoid; }
+    tr, .option, .facts, .chart, .note, .steps li { break-inside: avoid; }
+    a { text-decoration: none; }
+    .bar, thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="topbar-title">ИИ-платформа: варианты и бюджет</span>
+  <div class="theme" role="group" aria-label="Тема оформления">
+    <button type="button" data-theme="dark" aria-pressed="true">Тёмная</button>
+    <button type="button" data-theme="light" aria-pressed="false">Светлая</button>
+  </div>
+</header>
+
+<div class="shell">
+
+<nav class="toc" aria-label="Содержание">
+  <p class="toc-title">Содержание</p>
+  <ol>
+    <li><a href="#korotko">Коротко</a></li>
+    <li><a href="#mozg">Что такое «общий мозг»</a></li>
+    <li><a href="#gigacowork">Вариант 1. GigaCowork</a></li>
+    <li><a href="#alisa">Вариант 2. Алиса AI</a></li>
+    <li><a href="#svoya">Вариант 3. Своя платформа</a></li>
+    <li><a href="#drugie">Что ещё смотрел</a></li>
+    <li><a href="#sravnenie">Сравнение по требованиям</a></li>
+    <li><a href="#rost">Цена при росте</a></li>
+    <li><a href="#testy">Что есть для тестов</a></li>
+    <li><a href="#predlozhenie">Что предлагаю</a></li>
+    <li><a href="#voprosy">Что нужно уточнить</a></li>
+    <li><a href="#istochniki">Откуда цифры</a></li>
+  </ol>
+</nav>
+
+<main class="doc">
+
+<header class="hero">
+  <p class="eyebrow">ООО ПКО «Форвард»</p>
+  <h1>Корпоративная ИИ-платформа: варианты, цены, что выбрать</h1>
+  <p class="meta">15 декабря 2026 г. Расчёт на 60 сотрудников, цены взяты с сайтов поставщиков на эту дату.</p>
+</header>
+
+<section id="korotko">
+<h2>Коротко</h2>
+
+<p>Сделать можно. Такие платформы уже продаются как готовый продукт, и то же самое можно собрать самим на GigaChat. Я сравнил три основных варианта, расчёт вёл на 60 сотрудников.</p>
+
+<div class="options">
+  <article class="option">
+    <p class="option-tag">Вариант 1</p>
+    <h3 class="option-name"><a href="#gigacowork">GigaCowork от Сбера</a></h3>
+    <p class="option-value"><span class="nw">1,25&nbsp;млн&nbsp;руб.</span></p>
+    <p class="option-unit">в год за пакет до 100 мест</p>
+    <p class="option-alt">или 625&nbsp;тыс.&nbsp;руб., если хватит 50 мест</p>
+    <dl>
+      <dt>Что это</dt>
+      <dd>готовая платформа на GigaChat, число запросов не ограничено</dd>
+      <dt>Разовые работы</dt>
+      <dd>настройка под наши документы</dd>
+    </dl>
+  </article>
+  <article class="option">
+    <p class="option-tag">Вариант 2</p>
+    <h3 class="option-name"><a href="#alisa">Алиса AI для бизнеса (Яндекс 360)</a></h3>
+    <p class="option-value"><span class="nw">863&nbsp;тыс.&nbsp;руб.</span></p>
+    <p class="option-unit">в год на 60 человек</p>
+    <p class="option-alt">в первый год с акцией около 648&nbsp;тыс.&nbsp;руб.</p>
+    <dl>
+      <dt>Что это</dt>
+      <dd>готовый ассистент на моделях Яндекса</dd>
+      <dt>Разовые работы</dt>
+      <dd>настройка под наши документы</dd>
+    </dl>
+  </article>
+  <article class="option">
+    <p class="option-tag">Вариант 3</p>
+    <h3 class="option-name"><a href="#svoya">Своя платформа на GigaChat API</a></h3>
+    <p class="option-value"><span class="approx">около</span> <span class="nw">250&nbsp;тыс.&nbsp;руб.</span></p>
+    <p class="option-unit">в год на запросы к модели и сервер</p>
+    <p class="option-alt">при 10 запросах на человека в день</p>
+    <dl>
+      <dt>Что это</dt>
+      <dd>делается под наши формы и проверки</dd>
+      <dt>Разовые работы</dt>
+      <dd>разработка своими силами, <span class="nw">6-8</span> недель</dd>
+    </dl>
+  </article>
+</div>
+
+<figure class="chart" aria-labelledby="chart-title">
+  <figcaption>
+    <p class="chart-title" id="chart-title">Расходы в год на 60 сотрудников</p>
+    <p class="chart-sub">У готовых платформ это подписка, у своей - запросы к модели и сервер</p>
+  </figcaption>
+  <div class="bars" role="list">
+    <div class="bar-row" role="listitem" tabindex="0" style="--v: 1" data-name="GigaCowork, пакет до 100 мест" data-value="1 250 000 руб. в год" data-note="в пересчёте около 104 тыс. руб. в месяц" aria-label="GigaCowork, пакет до 100 мест: 1 250 000 руб. в год">
+      <div class="bar-label">GigaCowork, пакет до 100 мест</div>
+      <div class="bar-plot"><div class="bar"></div><span class="bar-value">1,25 млн руб.</span></div>
+    </div>
+    <div class="bar-row" role="listitem" tabindex="0" style="--v: .691" data-name="Алиса AI для бизнеса" data-value="863 280 руб. в год" data-note="71 940 руб. в месяц" aria-label="Алиса AI для бизнеса: 863 280 руб. в год">
+      <div class="bar-label">Алиса AI для бизнеса</div>
+      <div class="bar-plot"><div class="bar"></div><span class="bar-value">863 тыс. руб.</span></div>
+    </div>
+    <div class="bar-row" role="listitem" tabindex="0" style="--v: .5" data-name="GigaCowork, пакет до 50 мест" data-value="625 000 руб. в год" data-note="в пересчёте около 52 тыс. руб. в месяц" aria-label="GigaCowork, пакет до 50 мест: 625 000 руб. в год">
+      <div class="bar-label">GigaCowork, пакет до 50 мест</div>
+      <div class="bar-plot"><div class="bar"></div><span class="bar-value">625 тыс. руб.</span></div>
+    </div>
+    <div class="bar-row" role="listitem" tabindex="0" style="--v: .2" data-name="Своя платформа на GigaChat API" data-value="около 250 тыс. руб. в год" data-note="около 21 тыс. руб. в месяц" aria-label="Своя платформа на GigaChat API: около 250 тыс. руб. в год">
+      <div class="bar-label">Своя платформа на GigaChat API</div>
+      <div class="bar-plot"><div class="bar"></div><span class="bar-value">около 250 тыс. руб.</span></div>
+    </div>
+  </div>
+  <div class="tip" hidden><span class="tip-value"></span><span class="tip-name"></span><span class="tip-note"></span></div>
+  <details>
+    <summary>Показать таблицей</summary>
+    <div class="tbl">
+    <table>
+      <thead>
+        <tr><th>Вариант</th><th class="num">В год</th><th class="num">В пересчёте на месяц</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>GigaCowork, пакет до 100 мест</td><td class="num">1&nbsp;250&nbsp;000&nbsp;руб.</td><td class="num">около 104&nbsp;тыс.&nbsp;руб.</td></tr>
+        <tr><td>Алиса AI для бизнеса</td><td class="num">863&nbsp;280&nbsp;руб.</td><td class="num">71&nbsp;940&nbsp;руб.</td></tr>
+        <tr><td>GigaCowork, пакет до 50 мест</td><td class="num">625&nbsp;000&nbsp;руб.</td><td class="num">около 52&nbsp;тыс.&nbsp;руб.</td></tr>
+        <tr><td>Своя платформа на GigaChat API</td><td class="num">около 250&nbsp;тыс.&nbsp;руб.</td><td class="num">около 21&nbsp;тыс.&nbsp;руб.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
+</figure>
+
+<div class="note">
+<p>Готовые платформы стоят от 0,6 до 1,3&nbsp;млн&nbsp;руб. в год. Своя по деньгам в несколько раз дешевле: платим только за запросы к модели и сервер. Зато её нужно сделать и потом поддерживать своими силами, а готовая запускается за дни. По описаниям задачу закрывают все три варианта, поэтому выбирать предлагаю по результату на наших реальных документах: в январе провести короткий пилот и после него решить. Подробности ниже.</p>
+</div>
+</section>
+
+<section id="mozg">
+<h2>Что такое «общий мозг»</h2>
+
+<p>В письме платформа описана как один общий «мозг», в который заложены стандарты компании. На практике это три вещи:</p>
+<ul>
+  <li>общие правила: как оформляются документы, какие разделы обязательны, каким языком писать;</li>
+  <li>шаблон для каждого типа документа и два-три хороших образца к нему: заявка на Правление, заявка на оплату счёта и так далее;</li>
+  <li>регламенты и справочные материалы, по которым система отвечает на вопросы.</li>
+</ul>
+<p>Сотрудник этого не видит и промптов не пишет. Он сообщает, что нужна заявка на Правление по такой-то проблеме, или прикладывает счёт. Система сама определяет тип документа, задаёт вопросы, если данных не хватает, и выдаёт документ в нашей структуре. Чаты у каждого свои.</p>
+<p>Саму модель при этом никто не обучает. Правила и шаблоны лежат отдельно от неё, их можно менять в любой день, и изменения сразу действуют для всех.</p>
+<p>Поэтому при любом выборе основная работа одна и та же: собрать шаблоны с образцами и проверить результат на живых примерах. Ни один поставщик за нас этого не сделает.</p>
+</section>
+
+<section id="gigacowork">
+<p class="kicker">Вариант 1</p>
+<h2>GigaCowork от Сбера</h2>
+
+<dl class="facts">
+  <div><dt>В год на 60 человек</dt><dd>1,25&nbsp;млн&nbsp;руб.</dd></div>
+  <div><dt>Одно место</dt><dd>12&nbsp;500&nbsp;руб. в год</dd></div>
+  <div><dt>Запросы</dt><dd>без ограничений</dd></div>
+  <div><dt>Модель</dt><dd>GigaChat</dd></div>
+</dl>
+
+<p>Корпоративная платформа Сбера на моделях GigaChat. В новостях её также называют GigaChat Enterprise и «ГигаЧат Бизнес». По описанию это почти то же, что в письме:</p>
+<ul>
+  <li>«навыки»: стандарты и методики компании описываются один раз и действуют для всех сотрудников, управляет ими администратор;</li>
+  <li>«быстрые команды»: готовые сценарии вроде «заявка на оплату счёта», которые запускаются прямо из чата;</li>
+  <li>рабочие пространства по отделам с общими документами, шаблонами и регламентами;</li>
+  <li>результат можно получить файлом: Word, Excel, PDF;</li>
+  <li>вход через Active Directory, журнал действий, данные хранятся в России и не идут на обучение моделей.</li>
+</ul>
+
+<h3>Сколько стоит</h3>
+<p>Цены опубликованы на сайте Сбера, оплата за год:</p>
+<div class="tbl narrow">
+<table>
+  <thead>
+    <tr><th>Пакет</th><th class="num">Цена в год</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>до 5 пользователей</td><td class="num">62&nbsp;500&nbsp;руб.</td></tr>
+    <tr><td>до 10 пользователей</td><td class="num">125&nbsp;000&nbsp;руб.</td></tr>
+    <tr><td>до 30 пользователей</td><td class="num">375&nbsp;000&nbsp;руб.</td></tr>
+    <tr><td>до 50 пользователей</td><td class="num">625&nbsp;000&nbsp;руб.</td></tr>
+    <tr><td>до 100 пользователей</td><td class="num">1&nbsp;250&nbsp;000&nbsp;руб.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Одно место стоит 12&nbsp;500&nbsp;руб. в год, то есть около 1&nbsp;040&nbsp;руб. в месяц. Количество запросов не ограничено и на цену не влияет.</p>
+
+<h3>От чего зависит цена</h3>
+<p>От размера пакета, а не от фактического числа людей. Пакеты идут ступенями, поэтому 60 человек попадают в пакет «до 100» за 1,25&nbsp;млн&nbsp;руб. в год. Если на первом этапе доступ нужен не всем и можно уложиться в 50 мест, это 625&nbsp;тыс.&nbsp;руб. Стоит спросить у менеджера, можно ли докупать места сверх пакета поштучно.</p>
+<p>Отдельная статья - настройка навыков под наши документы. Её можно сделать своими силами или заказать у партнёров Сбера, они считают стоимость индивидуально.</p>
+
+<h3>Если будем расширяться</h3>
+<p>До 100 человек цена не меняется. Больше 100 - индивидуальное предложение: в облаке есть пакеты до 200 и до 400 мест. Если безопасность потребует хранить данные у себя, есть гибридная поставка (данные на наших серверах, модель в облаке Сбера) и полностью закрытый контур на собственном сервере. Цены на оба варианта только по запросу. Для ориентира: сервер, на котором поставляется закрытый контур (восемь ускорителей H200), у российских поставщиков стоит от 60 до 137&nbsp;млн&nbsp;руб.</p>
+
+<h3>Как попробовать</h3>
+<p>Пробный доступ - 7 дней. Кроме того, до 31 декабря действует акция: 185 дней бесплатно на 5 сотрудников для компаний, у которых в Сбере расчётный счёт с пакетом услуг от 1&nbsp;000&nbsp;руб. в месяц. Если у «Форварда» такой счёт есть, пилот обойдётся бесплатно. Активировать доступ по акции можно до 20 января 2027 года.</p>
+
+<h3>Что нужно проверить</h3>
+<ul>
+  <li>насколько точно платформа выдерживает наши формы: по описанию этого не понять, только на реальных документах;</li>
+  <li>что личные чаты сотрудника не видны коллегам по рабочему пространству;</li>
+  <li>как распознаются наши счета, особенно сканы.</li>
+</ul>
+<p>Платформа работает только на моделях GigaChat, сменить модель нельзя.</p>
+</section>
+
+<section id="alisa">
+<p class="kicker">Вариант 2</p>
+<h2>Алиса AI для бизнеса (Яндекс 360)</h2>
+
+<dl class="facts">
+  <div><dt>В год на 60 человек</dt><dd>863&nbsp;тыс.&nbsp;руб.</dd></div>
+  <div><dt>За сотрудника</dt><dd>1&nbsp;199&nbsp;руб. в месяц</dd></div>
+  <div><dt>Запросы</dt><dd>чат без ограничений, на сложные поручения дневной лимит</dd></div>
+  <div><dt>Модель</dt><dd>модели Яндекса</dd></div>
+</dl>
+
+<p>Готовый корпоративный ассистент Яндекса, запущен в сентябре 2026 года. Работает на моделях Яндекса: это тоже российский ИИ, но не GigaChat. В общую базу знаний организации загружаются регламенты, шаблоны и образцы документов, ассистент опирается на них в ответах. Есть навыки, генерация файлов, управление доступом. Каждый сотрудник работает в своём чате и чужих переписок не видит, это прямо указано в описании.</p>
+
+<h3>Сколько стоит</h3>
+<p>1&nbsp;199&nbsp;руб. за сотрудника в месяц. На 60 человек это 71&nbsp;940&nbsp;руб. в месяц, или 863&nbsp;280&nbsp;руб. в год. Новым организациям при подключении до 31 декабря первые три месяца обходятся в 1&nbsp;руб. за сотрудника, тогда первый год стоит около 648&nbsp;тыс.&nbsp;руб.</p>
+
+<h3>От чего зависит цена</h3>
+<p>От числа подключённых сотрудников. Платим за каждого помесячно, пользуется он ассистентом или нет. Обычный чат без ограничений, а на сложные многошаговые поручения есть дневной лимит на человека. Лимит расширяется платным дополнением, его цену Яндекс на сайте не приводит.</p>
+
+<h3>Если будем расширяться</h3>
+<p>Цена растёт прямо пропорционально: 100 человек - 1,44&nbsp;млн&nbsp;руб. в год, 150 человек - 2,16&nbsp;млн&nbsp;руб. От 250 сотрудников действует отдельный тариф, его цену Яндекс называет по заявке.</p>
+
+<h3>Как попробовать</h3>
+<p>По той же акции: новая организация в Яндекс 360 получает три месяца за 1&nbsp;руб. за сотрудника, для проверки достаточно подключить несколько человек. Оформить тариф нужно до 31 декабря. После трёх месяцев он продлевается автоматически по полной цене, поэтому его надо будет вовремя отключить.</p>
+
+<h3>Что нужно проверить</h3>
+<ul>
+  <li>точность попадания в наши формы, как и в первом варианте;</li>
+  <li>хватит ли дневного лимита на сложные поручения;</li>
+  <li>устраивает ли, что сотрудникам заводятся учётные записи в Яндекс 360.</li>
+</ul>
+<p>Если у «Форварда» уже есть Яндекс 360 для бизнеса, ассистент в нём уже включён: обычный чат без ограничений и 5 сложных поручений в месяц бесплатно, больше - дополнением от 990&nbsp;руб. в месяц.</p>
+</section>
+
+<section id="svoya">
+<p class="kicker">Вариант 3</p>
+<h2>Своя платформа на GigaChat API</h2>
+
+<dl class="facts">
+  <div><dt>В год на 60 человек</dt><dd>около 250&nbsp;тыс.&nbsp;руб.</dd></div>
+  <div><dt>За что платим</dt><dd>запросы к модели и сервер</dd></div>
+  <div><dt>Срок</dt><dd><span class="nw">6-8</span> недель до рабочей версии</dd></div>
+  <div><dt>Модель</dt><dd>GigaChat, можно сменить</dd></div>
+</dl>
+
+<p>Собственный веб-чат для сотрудников, подключённый к моделям GigaChat. Интерфейс чата с нуля писать не нужно, берётся готовый открытый (например, LibreChat, на нём МТС построил свой корпоративный чат). К нему добавляются наши правила и шаблоны, загрузка счетов и выгрузка готового документа в Word.</p>
+<p>Чем это отличается от готовых платформ:</p>
+<ul>
+  <li>документ собирается по жёсткому шаблону: модель заполняет поля, а оформление берётся из нашего бланка, поэтому структура всегда одинаковая;</li>
+  <li>для счетов можно добавить автоматические проверки: контрольные разряды ИНН и расчётного счёта, совпадение суммы и НДС;</li>
+  <li>чаты, файлы и журнал хранятся на нашем сервере, поставщику модели уходит только текст текущего диалога и вложение к нему;</li>
+  <li>при необходимости можно добавить автоматическую замену персональных данных условными обозначениями перед отправкой в модель;</li>
+  <li>модель можно сменить, если появится более подходящая.</li>
+</ul>
+
+<h3>Сколько стоит</h3>
+<p>Деньги нужны на две вещи: запросы к модели и сервер. Разработка и поддержка делаются своими силами и отдельного бюджета не требуют.</p>
+<p><strong>Запросы к модели.</strong> С осени 2026 года Сбер подключает новых клиентов к GigaChat API через Cloud.ru. Цены там указаны за 1&nbsp;млн токенов (тысяча токенов - это примерно полторы-две страницы текста):</p>
+<div class="tbl">
+<table class="mid">
+  <thead>
+    <tr><th>Модель</th><th class="num">Текст запроса</th><th class="num">Текст ответа</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>GigaChat 3.5 Ultra</td><td class="num">96,22&nbsp;руб.</td><td class="num">288,60&nbsp;руб.</td></tr>
+    <tr><td>GigaChat 3 Pro</td><td class="num">73,03&nbsp;руб.</td><td class="num">176,39&nbsp;руб.</td></tr>
+    <tr><td>GigaChat 4 (37B)</td><td class="num">45,01&nbsp;руб.</td><td class="num">185,06&nbsp;руб.</td></tr>
+    <tr><td>GigaChat 4 (708B), предварительная версия</td><td class="num">пока бесплатно</td><td class="num">пока бесплатно</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Для расчёта я взял такую нагрузку: 10 запросов на человека в рабочий день, 21 рабочий день в месяце. В одном запросе около 8&nbsp;тыс. токенов на входе (наши правила, шаблон, текст счёта или описание проблемы) и 1,5&nbsp;тыс. на выходе. Считал по GigaChat 3.5 Ultra. Как сумма меняется при другой активности:</p>
+<div class="tbl">
+<table class="mid">
+  <thead>
+    <tr><th>Активность, 60 сотрудников</th><th class="num">Запросов в месяц</th><th class="num">Стоимость в месяц</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>4 запроса в день на человека</td><td class="num">5&nbsp;040</td><td class="num">около 6&nbsp;тыс.&nbsp;руб.</td></tr>
+    <tr><td>10 запросов в день на человека</td><td class="num">12&nbsp;600</td><td class="num">около 15&nbsp;тыс.&nbsp;руб.</td></tr>
+    <tr><td>25 запросов в день на человека</td><td class="num">31&nbsp;500</td><td class="num">около 38&nbsp;тыс.&nbsp;руб.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>На GigaChat 4 (37B) те же объёмы стоят почти вдвое дешевле. Какой модели хватит по качеству, покажет пилот.</p>
+<p><strong>Сервер.</strong> Виртуальная машина в российском облаке (4 ядра, 8&nbsp;ГБ памяти) стоит <span class="nw">5-7&nbsp;тыс.&nbsp;руб.</span> в месяц. Если разместить платформу на своём сервере, этой строки нет.</p>
+<p>Итого выходит около 21&nbsp;тыс.&nbsp;руб. в месяц, или 250&nbsp;тыс.&nbsp;руб. в год.</p>
+
+<h3>Сколько времени нужно</h3>
+<p><strong>Разработка.</strong> До пилота на двух документах - <span class="nw">3-4</span> недели, до рабочей версии со входом через Active Directory, панелью для редактирования шаблонов и журналом - <span class="nw">6-8</span> недель.</p>
+<p><strong>Поддержка.</strong> Обновления, новые шаблоны, разбор ошибок: <span class="nw">8-16</span> часов в месяц.</p>
+
+<h3>От чего зависит цена</h3>
+<p>От активности, а не от числа людей: сколько запросов и какой они длины. Длинные шаблоны и вложенные документы увеличивают расход.</p>
+
+<h3>Если будем расширяться</h3>
+<p>Платы за место нет. При той же активности на человека содержание обойдётся так: 100 человек - около 375&nbsp;тыс.&nbsp;руб. в год, 150 - около 530&nbsp;тыс.&nbsp;руб., 250 - около 890&nbsp;тыс.&nbsp;руб. (здесь уже нужен сервер мощнее).</p>
+
+<h3>Что нужно учесть</h3>
+<ul>
+  <li>срок: готовая платформа запускается за дни, своя - за недели;</li>
+  <li>поддержка, обновления и безопасность остаются на нас;</li>
+  <li>система зависит от разработчика, который её сделал, поэтому нужна документация;</li>
+  <li>распознавание сканов счетов делается отдельным модулем, его качество надо проверить на наших счетах.</li>
+</ul>
+</section>
+
+<section id="drugie">
+<h2>Что ещё смотрел</h2>
+
+<p>Эти варианты в основные не попали, но цены по ним привожу для полноты.</p>
+<div class="tbl">
+<table class="wide alt">
+  <thead>
+    <tr><th>Вариант</th><th>Цена</th><th>Комментарий</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Алиса AI Про для бизнеса (Яндекс)</th>
+      <td>2&nbsp;490, 5&nbsp;490 или 11&nbsp;490&nbsp;руб. за сотрудника в месяц. На 60 человек - от 1,79&nbsp;млн&nbsp;руб. в год</td>
+      <td>Вдвое дороже обычной Алисы. Имеет смысл, если понадобится размещение в своём контуре или подключение наших систем</td>
+    </tr>
+    <tr>
+      <th scope="row">MWS AI Cowork (МТС)</th>
+      <td>50 мест - 1&nbsp;млн&nbsp;руб. в год, 100 мест - 1,7&nbsp;млн&nbsp;руб. Официальных цен нет, цифры из «Коммерсанта»</td>
+      <td>Облачная версия пока в раннем доступе по заявкам. К конкретной модели не привязан: подключается любая с совместимым интерфейсом. На стенде разработчика по умолчанию работает открытая китайская модель GLM</td>
+    </tr>
+    <tr>
+      <th scope="row">Just AI Agent Platform</th>
+      <td>от 100&nbsp;тыс.&nbsp;руб. в месяц, запросы к моделям оплачиваются отдельно</td>
+      <td>Конструктор для крупных внедрений, для 60 человек избыточен</td>
+    </tr>
+    <tr>
+      <th scope="row">Закрытый контур на своём оборудовании</th>
+      <td>покупка сервера с восемью ускорителями H200 - от 60 до 137&nbsp;млн&nbsp;руб., аренда сервера с одним таким ускорителем - от 393&nbsp;тыс.&nbsp;руб. в месяц</td>
+      <td>Нужен только при запрете на облако</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section id="sravnenie">
+<h2>Сравнение по требованиям из письма</h2>
+
+<div class="tbl">
+<table class="wide cmp">
+  <thead>
+    <tr>
+      <th>Требование</th>
+      <th>GigaCowork</th>
+      <th>Алиса AI для бизнеса</th>
+      <th>Своя платформа</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Общие стандарты и шаблоны для всех</th>
+      <td>навыки и быстрые команды, управляются централизованно</td>
+      <td>база знаний организации и навыки</td>
+      <td>правила и шаблоны в панели администратора</td>
+    </tr>
+    <tr>
+      <th scope="row">У каждого свои чаты</th>
+      <td>есть роли и изолированные пространства; приватность личных чатов проверить на пилоте</td>
+      <td>да</td>
+      <td>да</td>
+    </tr>
+    <tr>
+      <th scope="row">Документ в нашей структуре</th>
+      <td>да, результат в Word, Excel, PDF; точность проверить</td>
+      <td>да, есть генерация файлов; точность проверить</td>
+      <td>да, по нашему бланку</td>
+    </tr>
+    <tr>
+      <th scope="row">Счёт на входе, заявка на выходе</th>
+      <td>заявлено извлечение реквизитов из сканов и PDF</td>
+      <td>работает с загруженными документами</td>
+      <td>отдельный модуль и автоматическая сверка реквизитов</td>
+    </tr>
+    <tr>
+      <th scope="row">Модель</th>
+      <td>GigaChat</td>
+      <td>модели Яндекса</td>
+      <td>GigaChat, можно сменить</td>
+    </tr>
+    <tr>
+      <th scope="row">Где данные</th>
+      <td>облако Сбера в России; свой контур за отдельные деньги</td>
+      <td>дата-центры Яндекса в России</td>
+      <td>наш сервер; поставщику модели уходит текст диалога и вложение</td>
+    </tr>
+    <tr>
+      <th scope="row">Вход через Active Directory</th>
+      <td>да</td>
+      <td>заявлен вход через корпоративные учётные записи, условия нужно уточнить</td>
+      <td>да</td>
+    </tr>
+    <tr>
+      <th scope="row">Срок запуска</th>
+      <td>дни, плюс <span class="nw">2-3</span> недели на настройку навыков</td>
+      <td>дни, плюс <span class="nw">2-3</span> недели на базу знаний</td>
+      <td><span class="nw">3-4</span> недели до пилота, <span class="nw">6-8</span> недель до рабочей версии</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="small">Сроки настройки готовых платформ - моя оценка, поставщики их не называют.</p>
+</section>
+
+<section id="rost">
+<h2>Что будет с ценой при росте</h2>
+
+<p>Расходы в год при нынешних ценах. Для своей платформы это запросы к модели и сервер.</p>
+<div class="tbl">
+<table class="mid">
+  <thead>
+    <tr>
+      <th>Сотрудников</th>
+      <th class="num">GigaCowork</th>
+      <th class="num">Алиса AI для бизнеса</th>
+      <th class="num">Своя платформа</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">60</th><td class="num">1&nbsp;250&nbsp;000&nbsp;руб.</td><td class="num">863&nbsp;280&nbsp;руб.</td><td class="num">около 250&nbsp;000&nbsp;руб.</td></tr>
+    <tr><th scope="row">100</th><td class="num">1&nbsp;250&nbsp;000&nbsp;руб.</td><td class="num">1&nbsp;438&nbsp;800&nbsp;руб.</td><td class="num">около 375&nbsp;000&nbsp;руб.</td></tr>
+    <tr><th scope="row">150</th><td class="num">по запросу</td><td class="num">2&nbsp;158&nbsp;200&nbsp;руб.</td><td class="num">около 530&nbsp;000&nbsp;руб.</td></tr>
+    <tr><th scope="row">250</th><td class="num">по запросу</td><td class="num">по заявке</td><td class="num">около 890&nbsp;000&nbsp;руб.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>За три года при 60 сотрудниках выходит так: GigaCowork - 3,75&nbsp;млн&nbsp;руб. (или 1,88&nbsp;млн&nbsp;руб. с пакетом на 50 мест), Алиса - 2,59&nbsp;млн&nbsp;руб. (с акцией на первые три месяца - 2,37&nbsp;млн&nbsp;руб.), своя платформа - около 0,75&nbsp;млн&nbsp;руб.</p>
+<p>У готовых платформ расходы растут вместе с числом мест, у своей - вместе с активностью. На всех этих размерах своя дешевле, и чем больше людей, тем заметнее разница.</p>
+</section>
+
+<section id="testy">
+<h2>Что уже есть для тестов</h2>
+
+<p>У нас есть пакет GigaChat API: 8&nbsp;млн токенов модели GigaChat Max, осталось 7,89&nbsp;млн, срок действия до 26 января 2027 года. Этого хватит примерно на 800 тестовых запросов, то есть на полноценную проверку двух документов из письма.</p>
+<div class="note">
+<p>Продлить пакет не получится: с 1 ноября 2026 года Сбер напрямую пакеты не продаёт, новые подключения идут через Cloud.ru. Поэтому тесты на нём нужно закончить до 26 января.</p>
+</div>
+</section>
+
+<section id="predlozhenie">
+<h2>Что предлагаю</h2>
+
+<p>По описаниям подходят все три варианта. По деньгам своя платформа заметно дешевле, готовые быстрее запускаются и идут с поддержкой производителя. Что из этого важнее, будет видно на наших документах, поэтому предлагаю не выбирать сейчас, а провести короткий пилот.</p>
+<ol class="steps">
+  <li><strong>До конца декабря</strong> выяснить, есть ли у компании расчётный счёт в Сбере с платным пакетом услуг, и если есть - оставить заявку на акцию GigaCowork. Условие акции должно быть выполнено до 31 декабря, включить доступ можно до 20 января. Тогда же собрать по <span class="nw">5-10</span> реальных примеров заявок на Правление и заявок на оплату счёта вместе с исходными данными.</li>
+  <li><strong>С 11 по 26 января</strong> прогнать эти примеры через GigaCowork и через собственный прототип на имеющемся пакете токенов. Если акция недоступна, у GigaCowork есть пробный доступ на 7 дней: его стоит включать, когда примеры уже собраны. Смотрим три вещи: документ в нашей структуре с первого раза, отсутствие выдуманных данных, верные суммы и реквизиты из счёта.</li>
+  <li><strong>К концу января</strong> выбрать вариант и согласовать бюджет.</li>
+</ol>
+<p>Как я вижу выбор заранее:</p>
+<ul>
+  <li>если собственный прототип на пилоте даёт нужный результат, делаем свою платформу. Она в несколько раз дешевле в год, документ собирается строго по нашему бланку, счета сверяются автоматически, переписка хранится у нас. Плата за это - <span class="nw">6-8</span> недель до рабочей версии и поддержка своими силами;</li>
+  <li>если важнее запуститься сразу и получить готовый продукт с поддержкой Сбера, берём GigaCowork, при условии что на пилоте он справится с нашими формами. Если на старте хватит 50 мест, это 625&nbsp;тыс.&nbsp;руб. в год, на все 60 человек - 1,25&nbsp;млн&nbsp;руб.;</li>
+  <li>Алиса остаётся запасным вариантом на случай, если GigaChat не устроит по качеству;</li>
+  <li>если безопасность запретит передавать данные в любое облако, остаётся закрытый контур на своём оборудовании, и это бюджет другого порядка.</li>
+</ul>
+</section>
+
+<section id="voprosy">
+<h2>Что нужно уточнить</h2>
+
+<ol>
+  <li>Сколько человек реально будет пользоваться платформой в первый год: все 60 или можно начать с 50?</li>
+  <li>Есть ли у «Форварда» расчётный счёт в Сбере? От этого зависит бесплатный пилот GigaCowork.</li>
+  <li>Будут ли сотрудники вносить в чат персональные данные должников? Если да, вопрос размещения решают безопасность и юристы, и это сильно влияет на бюджет.</li>
+  <li>Нужен ли вход через Active Directory?</li>
+  <li>Какие документы идут следующими после заявки на Правление и заявки на оплату счёта?</li>
+</ol>
+<div class="note">
+<p>И два замечания, которые не зависят от варианта. Суммы и реквизиты из счетов модель иногда читает с ошибками, поэтому заявку на оплату перед отправкой должен просматривать человек. И результат зависит от образцов: чем лучше примеры документов мы дадим системе, тем меньше правок потребуется.</p>
+</div>
+</section>
+
+<section id="istochniki">
+<h2>Откуда цифры</h2>
+
+<p class="small">Все страницы проверены 15 декабря 2026 г.</p>
+<ul class="sources small">
+  <li>GigaCowork, цены пакетов и акция: <a href="https://www.sberbank.ru/ru/s_m_business/nbs/gigacowork">sberbank.ru/ru/s_m_business/nbs/gigacowork</a></li>
+  <li>GigaCowork, варианты поставки: <a href="https://cowork.ru/pricing">cowork.ru/pricing</a>; правила акции: <a href="https://cowork.ru/legal/ai_komanda_v_podarok_terms.pdf">cowork.ru/legal/ai_komanda_v_podarok_terms.pdf</a></li>
+  <li>Алиса AI для бизнеса: <a href="https://360.yandex.ru/business/alice-business/">360.yandex.ru/business/alice-business</a></li>
+  <li>Алиса AI Про для бизнеса: <a href="https://aistudio.yandex.ru/ru/solutions/alice-ai-pro">aistudio.yandex.ru/ru/solutions/alice-ai-pro</a></li>
+  <li>Модели GigaChat на Cloud.ru: <a href="https://cloud.ru/products/evolution-ai-factory/catalog-foundation-models">cloud.ru/products/evolution-ai-factory/catalog-foundation-models</a></li>
+  <li>Условия GigaChat API у Сбера: <a href="https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs">developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs</a></li>
+  <li>MWS AI Cowork, цены: «Коммерсантъ» от 14.12.2026, <a href="https://www.kommersant.ru/doc/9184981">kommersant.ru/doc/9184981</a></li>
+  <li>MWS AI Cowork, обзор разработчика: <a href="https://habr.com/ru/companies/ru_mts/articles/1118466/">habr.com/ru/companies/ru_mts/articles/1118466</a></li>
+  <li>Just AI Agent Platform: <a href="https://just-ai.com/agent-platform/">just-ai.com/agent-platform</a></li>
+  <li>Виртуальные машины: <a href="https://yandex.cloud/ru/services/compute">yandex.cloud/ru/services/compute</a>, сравнение тарифов облаков: <a href="https://synoptic.sh/ru/comparisons/cloud-ru-evolution-tseny/">synoptic.sh/ru/comparisons/cloud-ru-evolution-tseny</a></li>
+  <li>Серверы с ускорителями H200, покупка: <a href="https://v-payment.ru/blog/gpu-servery-nvidia-h200-b200-b300">v-payment.ru/blog/gpu-servery-nvidia-h200-b200-b300</a>; аренда: <a href="https://cloud.softline.ru/services/iaas/arenda-serverov-s-gpu--aihpcvdi-infrastruktura-bez-capex-2/">cloud.softline.ru</a></li>
+</ul>
+</section>
+
+</main>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+
+    var themeButtons = document.querySelectorAll('.theme button');
+    function setTheme(name, remember) {
+      root.setAttribute('data-theme', name);
+      themeButtons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-theme') === name));
+      });
+      if (remember) {
+        try { localStorage.setItem('doc-theme', name); } catch (e) {}
+      }
+    }
+    themeButtons.forEach(function (b) {
+      b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme'), true); });
+    });
+    setTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
+
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+    var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+    if (tocLinks.length && sections.length) {
+      var queued = false;
+      var updateToc = function () {
+        queued = false;
+        var current = sections[0];
+        sections.forEach(function (s) {
+          if (s.getBoundingClientRect().top <= 120) { current = s; }
+        });
+        if (window.innerHeight + window.pageYOffset >= root.scrollHeight - 4) {
+          current = sections[sections.length - 1];
+        }
+        tocLinks.forEach(function (a) {
+          a.classList.toggle('is-active', a.getAttribute('href') === '#' + current.id);
+        });
+      };
+      window.addEventListener('scroll', function () {
+        if (!queued) { queued = true; window.requestAnimationFrame(updateToc); }
+      }, { passive: true });
+      window.addEventListener('resize', updateToc);
+      updateToc();
+    }
+
+    var chart = document.querySelector('.chart');
+    var tip = chart ? chart.querySelector('.tip') : null;
+    if (tip) {
+      var showTip = function (row, x, y) {
+        tip.querySelector('.tip-value').textContent = row.getAttribute('data-value');
+        tip.querySelector('.tip-name').textContent = row.getAttribute('data-name');
+        tip.querySelector('.tip-note').textContent = row.getAttribute('data-note');
+        tip.hidden = false;
+        var box = chart.getBoundingClientRect();
+        var left = Math.min(Math.max(x - box.left + 14, 8), box.width - tip.offsetWidth - 8);
+        var top = y - box.top - tip.offsetHeight - 12;
+        if (top < 8) { top = y - box.top + 20; }
+        tip.style.transform = 'translate(' + Math.round(left) + 'px, ' + Math.round(top) + 'px)';
+      };
+      var hideTip = function () { tip.hidden = true; };
+      chart.querySelectorAll('.bar-row').forEach(function (row) {
+        row.addEventListener('pointermove', function (e) { showTip(row, e.clientX, e.clientY); });
+        row.addEventListener('pointerleave', hideTip);
+        row.addEventListener('focus', function () {
+          var bar = row.querySelector('.bar').getBoundingClientRect();
+          showTip(row, bar.right, bar.top);
+        });
+        row.addEventListener('blur', hideTip);
+      });
+    }
+  })();
+</script>
+</body>
+</html>
