@@ -134,8 +134,8 @@
   .option dt:first-of-type { margin-top: 0; }
   .option dd { margin: 2px 0 0; }
   @media (min-width: 821px) {
-    .options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; }
-    .option { display: grid; grid-template-rows: subgrid; grid-row: span 9; margin-bottom: 0; }
+    .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; margin-bottom: 0; }
+    .option { display: grid; grid-template-rows: subgrid; grid-row: span 9; }
     .option-value { align-self: end; }
     .option dl { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
   }
@@ -184,9 +184,12 @@
   td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
   table.wide { min-width: 640px; }
   table.mid { min-width: 520px; }
-  table.cmp, table.alt { table-layout: fixed; }
-  table.cmp th, table.cmp td, table.alt th, table.alt td { overflow-wrap: break-word; }
-  table.cmp thead th:first-child { width: 22%; }
+  table.cmp, table.alt, table.duo { table-layout: fixed; }
+  table.cmp th, table.cmp td, table.alt th, table.alt td, table.duo th, table.duo td { overflow-wrap: break-word; }
+  table.cmp { min-width: 740px; }
+  table.cmp thead th:first-child { width: 20%; }
+  table.duo { min-width: 560px; }
+  table.duo thead th:first-child { width: 26%; }
   table.alt thead th:first-child { width: 25%; }
   table.alt thead th:nth-child(2) { width: 36%; }
   .tbl.narrow { max-width: 460px; }
@@ -260,7 +263,8 @@
     <li><a href="#mozg">Что такое «общий мозг»</a></li>
     <li><a href="#gigacowork">Вариант 1. GigaCowork</a></li>
     <li><a href="#alisa">Вариант 2. Алиса AI</a></li>
-    <li><a href="#svoya">Вариант 3. Своя платформа</a></li>
+    <li><a href="#svoya">Вариант 3. Своя на GigaChat</a></li>
+    <li><a href="#deepseek">Вариант 4. Своя на DeepSeek</a></li>
     <li><a href="#drugie">Что ещё смотрел</a></li>
     <li><a href="#sravnenie">Сравнение по требованиям</a></li>
     <li><a href="#rost">Цена при росте</a></li>
@@ -276,13 +280,13 @@
 <header class="hero">
   <p class="eyebrow">ООО ПКО «Форвард»</p>
   <h1>Корпоративная ИИ-платформа: варианты, цены, что выбрать</h1>
-  <p class="meta">15 декабря 2026 г. Расчёт на 60 сотрудников, цены взяты с сайтов поставщиков на эту дату.</p>
+  <p class="meta">15 декабря 2026 г., дополнено 22 декабря: добавлен вариант с моделью DeepSeek. Расчёт на 60 сотрудников, цены взяты с сайтов поставщиков на эти даты.</p>
 </header>
 
 <section id="korotko">
 <h2>Коротко</h2>
 
-<p>Сделать можно. Такие платформы уже продаются как готовый продукт, и то же самое можно собрать самим на GigaChat. Я сравнил три основных варианта, расчёт вёл на 60 сотрудников.</p>
+<p>Сделать можно. Такие платформы уже продаются как готовый продукт, и то же самое можно собрать самим. Я сравнил четыре варианта: две готовые платформы и свою на одной из двух моделей, российской GigaChat или китайской DeepSeek. Расчёт вёл на 60 сотрудников.</p>
 
 <div class="options">
   <article class="option">
@@ -324,6 +328,19 @@
       <dd>разработка своими силами, <span class="nw">6-8</span> недель</dd>
     </dl>
   </article>
+  <article class="option">
+    <p class="option-tag">Вариант 4</p>
+    <h3 class="option-name"><a href="#deepseek">Своя платформа на DeepSeek Flash</a></h3>
+    <p class="option-value"><span class="approx">около</span> <span class="nw">130&nbsp;тыс.&nbsp;руб.</span></p>
+    <p class="option-unit">в год на запросы к модели и сервер</p>
+    <p class="option-alt">при 10 запросах на человека в день</p>
+    <dl>
+      <dt>Что это</dt>
+      <dd>та же своя платформа на китайской модели, которая работает в российском облаке</dd>
+      <dt>Разовые работы</dt>
+      <dd>разработка своими силами, <span class="nw">6-8</span> недель</dd>
+    </dl>
+  </article>
 </div>
 
 <figure class="chart" aria-labelledby="chart-title">
@@ -348,6 +365,10 @@
       <div class="bar-label">Своя платформа на GigaChat API</div>
       <div class="bar-plot"><div class="bar"></div><span class="bar-value">около 250 тыс. руб.</span></div>
     </div>
+    <div class="bar-row" role="listitem" tabindex="0" style="--v: .104" data-name="Своя платформа на DeepSeek Flash" data-value="около 130 тыс. руб. в год" data-note="около 11 тыс. руб. в месяц" aria-label="Своя платформа на DeepSeek Flash: около 130 тыс. руб. в год">
+      <div class="bar-label">Своя платформа на DeepSeek Flash</div>
+      <div class="bar-plot"><div class="bar"></div><span class="bar-value">около 130 тыс. руб.</span></div>
+    </div>
   </div>
   <div class="tip" hidden><span class="tip-value"></span><span class="tip-name"></span><span class="tip-note"></span></div>
   <details>
@@ -362,6 +383,7 @@
         <tr><td>Алиса AI для бизнеса</td><td class="num">863&nbsp;280&nbsp;руб.</td><td class="num">71&nbsp;940&nbsp;руб.</td></tr>
         <tr><td>GigaCowork, пакет до 50 мест</td><td class="num">625&nbsp;000&nbsp;руб.</td><td class="num">около 52&nbsp;тыс.&nbsp;руб.</td></tr>
         <tr><td>Своя платформа на GigaChat API</td><td class="num">около 250&nbsp;тыс.&nbsp;руб.</td><td class="num">около 21&nbsp;тыс.&nbsp;руб.</td></tr>
+        <tr><td>Своя платформа на DeepSeek Flash</td><td class="num">около 130&nbsp;тыс.&nbsp;руб.</td><td class="num">около 11&nbsp;тыс.&nbsp;руб.</td></tr>
       </tbody>
     </table>
     </div>
@@ -369,7 +391,9 @@
 </figure>
 
 <div class="note">
-<p>Готовые платформы стоят от 0,6 до 1,3&nbsp;млн&nbsp;руб. в год. Своя по деньгам в несколько раз дешевле: платим только за запросы к модели и сервер. Зато её нужно сделать и потом поддерживать своими силами, а готовая запускается за дни. По описаниям задачу закрывают все три варианта, поэтому выбирать предлагаю по результату на наших реальных документах: в январе провести короткий пилот и после него решить. Подробности ниже.</p>
+<p>Готовые платформы стоят от 0,6 до 1,3&nbsp;млн&nbsp;руб. в год. Своя по деньгам в несколько раз дешевле: платим только за запросы к модели и сервер. Зато её нужно сделать и потом поддерживать своими силами, а готовая запускается за дни.</p>
+<p>Свою платформу можно собрать на GigaChat или на DeepSeek Flash. Вторая модель китайская, но работает на серверах российского облака и обходится вдвое дешевле. Нужна ли именно российская модель, решать руководству.</p>
+<p>По описаниям задачу закрывают все четыре варианта, поэтому выбирать предлагаю по результату на наших реальных документах: в январе провести короткий пилот и после него решить. Подробности ниже.</p>
 </div>
 </section>
 
@@ -496,7 +520,7 @@
   <li>для счетов можно добавить автоматические проверки: контрольные разряды ИНН и расчётного счёта, совпадение суммы и НДС;</li>
   <li>чаты, файлы и журнал хранятся на нашем сервере, поставщику модели уходит только текст текущего диалога и вложение к нему;</li>
   <li>при необходимости можно добавить автоматическую замену персональных данных условными обозначениями перед отправкой в модель;</li>
-  <li>модель можно сменить, если появится более подходящая.</li>
+  <li>модель можно сменить, если появится более подходящая: на этом построен вариант 4.</li>
 </ul>
 
 <h3>Сколько стоит</h3>
@@ -551,6 +575,106 @@
 </ul>
 </section>
 
+<section id="deepseek">
+<p class="kicker">Вариант 4</p>
+<h2>Своя платформа на DeepSeek Flash</h2>
+
+<dl class="facts">
+  <div><dt>В год на 60 человек</dt><dd>около 130&nbsp;тыс.&nbsp;руб.</dd></div>
+  <div><dt>За что платим</dt><dd>запросы к модели и сервер</dd></div>
+  <div><dt>Срок</dt><dd><span class="nw">6-8</span> недель до рабочей версии</dd></div>
+  <div><dt>Модель</dt><dd>DeepSeek Flash, можно сменить</dd></div>
+</dl>
+
+<p>Платформа та же, что в варианте 3: тот же чат, наши правила и шаблоны, проверки счетов, переписка на нашем сервере. Меняется только модель, и переключить её можно настройкой, без переделки платформы.</p>
+<p>DeepSeek Flash - модель китайской компании DeepSeek. Она выложена в открытый доступ, и Cloud.ru развернул её на своих серверах, как и GigaChat. По каталогу Cloud.ru это «внутренняя» модель: запросы обрабатываются в его инфраструктуре, наружу не передаются и не сохраняются. Договор и оплата в рублях те же, что для варианта 3.</p>
+
+<h3>Сколько стоит</h3>
+<p>Цены Cloud.ru за 1&nbsp;млн токенов:</p>
+<div class="tbl">
+<table class="mid">
+  <thead>
+    <tr><th>Модель</th><th class="num">Текст запроса</th><th class="num">Текст ответа</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>DeepSeek V4.1 Flash</td><td class="num">24,41&nbsp;руб.</td><td class="num">122,00&nbsp;руб.</td></tr>
+    <tr><td>GigaChat 3.5 Ultra, для сравнения</td><td class="num">96,22&nbsp;руб.</td><td class="num">288,60&nbsp;руб.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>При той же нагрузке, что в варианте 3, запросы обходятся втрое дешевле:</p>
+<div class="tbl">
+<table class="mid">
+  <thead>
+    <tr><th>Активность, 60 сотрудников</th><th class="num">Запросов в месяц</th><th class="num">Стоимость в месяц</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>4 запроса в день на человека</td><td class="num">5&nbsp;040</td><td class="num">около 2&nbsp;тыс.&nbsp;руб.</td></tr>
+    <tr><td>10 запросов в день на человека</td><td class="num">12&nbsp;600</td><td class="num">около 5&nbsp;тыс.&nbsp;руб.</td></tr>
+    <tr><td>25 запросов в день на человека</td><td class="num">31&nbsp;500</td><td class="num">около 12&nbsp;тыс.&nbsp;руб.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Сервер тот же, <span class="nw">5-7&nbsp;тыс.&nbsp;руб.</span> в месяц. Итого выходит около 11&nbsp;тыс.&nbsp;руб. в месяц, или 130&nbsp;тыс.&nbsp;руб. в год: вдвое меньше, чем на GigaChat.</p>
+
+<h3>GigaChat или DeepSeek Flash</h3>
+<p>Обе модели берутся в одном облаке, поэтому по данным, договору и оплате разницы нет. Различия такие:</p>
+<div class="tbl">
+<table class="duo">
+  <thead>
+    <tr><th></th><th>GigaChat</th><th>DeepSeek Flash</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Запросы на 60 человек</th>
+      <td>около 15&nbsp;тыс.&nbsp;руб. в месяц</td>
+      <td>около 5&nbsp;тыс.&nbsp;руб. в месяц</td>
+    </tr>
+    <tr>
+      <th scope="row">Качество на русском, рейтинг MERA</th>
+      <td>GigaChat 3.5 Ultra, по которой посчитан вариант 3, - 32-е место из 58, её версия с рассуждениями - 16-е. Старшая GigaChat 4 (708B) - 7-е</td>
+      <td>5-е место</td>
+    </tr>
+    <tr>
+      <th scope="row">Следование инструкциям, тест Сбера</th>
+      <td>GigaChat 4 (708B) - 80%</td>
+      <td>76%</td>
+    </tr>
+    <tr>
+      <th scope="row">Сканы и фото счетов</th>
+      <td>в Cloud.ru принимает только текст, нужен отдельный модуль распознавания</td>
+      <td>принимает изображения</td>
+    </tr>
+    <tr>
+      <th scope="row">Где обрабатываются запросы</th>
+      <td>в облаке Cloud.ru</td>
+      <td>в облаке Cloud.ru</td>
+    </tr>
+    <tr>
+      <th scope="row">Российский ИИ</th>
+      <td>да</td>
+      <td>нет</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="small">MERA - открытый рейтинг моделей на русском языке, места на 22 декабря. Тест Сбера опубликован вместе с GigaChat 4 и сделан на октябрьской версии DeepSeek Flash, в Cloud.ru сейчас декабрьская. Старшая GigaChat 4 пока доступна бесплатно как предварительная версия, цену на неё Сбер не назвал.</p>
+<p>По цене, рейтингу и работе со сканами впереди DeepSeek Flash. За GigaChat - то, что это российский ИИ, и более точное следование инструкциям у старшей модели. Что из этого важнее на наших документах, покажет пилот.</p>
+
+<h3>Что нужно учесть</h3>
+<ul>
+  <li>это не российский ИИ, а в задаче приоритет у российского. Запросы при этом обрабатываются в российском облаке, поэтому решение за руководством;</li>
+  <li>в каталоге Cloud.ru есть и другие версии DeepSeek, которые работают через внешних поставщиков: с ними запросы уходят за пределы облака. Нужна именно та, что размещена у Cloud.ru, и до пилота это стоит подтвердить у них письменно;</li>
+  <li>нынешняя версия модели появилась в Cloud.ru в декабре, цена на неё ещё может измениться;</li>
+  <li>как модель справляется с нашими формами и счетами, покажет только пилот;</li>
+  <li>сроки, поддержка и остальные оговорки те же, что у варианта 3.</li>
+</ul>
+<p>Напрямую у разработчика те же запросы стоят ещё дешевле, <span class="nw">2-4&nbsp;тыс.&nbsp;руб.</span> в месяц, но тогда они обрабатываются и хранятся в Китае, а платить нужно в долларах. Этот путь не рассматриваю.</p>
+
+<h3>Если будем расширяться</h3>
+<p>Как и в варианте 3, платы за место нет. При той же активности на человека: 100 человек - около 167&nbsp;тыс.&nbsp;руб. в год, 150 - около 215&nbsp;тыс.&nbsp;руб., 250 - около 370&nbsp;тыс.&nbsp;руб.</p>
+</section>
+
 <section id="drugie">
 <h2>Что ещё смотрел</h2>
 
@@ -596,7 +720,8 @@
       <th>Требование</th>
       <th>GigaCowork</th>
       <th>Алиса AI для бизнеса</th>
-      <th>Своя платформа</th>
+      <th>Своя на GigaChat</th>
+      <th>Своя на DeepSeek Flash</th>
     </tr>
   </thead>
   <tbody>
@@ -604,54 +729,63 @@
       <th scope="row">Общие стандарты и шаблоны для всех</th>
       <td>навыки и быстрые команды, управляются централизованно</td>
       <td>база знаний организации и навыки</td>
-      <td>правила и шаблоны в панели администратора</td>
+      <td colspan="2">правила и шаблоны в панели администратора</td>
     </tr>
     <tr>
       <th scope="row">У каждого свои чаты</th>
       <td>есть роли и изолированные пространства; приватность личных чатов проверить на пилоте</td>
       <td>да</td>
-      <td>да</td>
+      <td colspan="2">да</td>
     </tr>
     <tr>
       <th scope="row">Документ в нашей структуре</th>
       <td>да, результат в Word, Excel, PDF; точность проверить</td>
       <td>да, есть генерация файлов; точность проверить</td>
-      <td>да, по нашему бланку</td>
+      <td colspan="2">да, по нашему бланку</td>
     </tr>
     <tr>
       <th scope="row">Счёт на входе, заявка на выходе</th>
       <td>заявлено извлечение реквизитов из сканов и PDF</td>
       <td>работает с загруженными документами</td>
-      <td>отдельный модуль и автоматическая сверка реквизитов</td>
+      <td>отдельный модуль распознавания и автоматическая сверка реквизитов</td>
+      <td>модель сама принимает изображения, сверка реквизитов та же</td>
     </tr>
     <tr>
       <th scope="row">Модель</th>
       <td>GigaChat</td>
       <td>модели Яндекса</td>
       <td>GigaChat, можно сменить</td>
+      <td>DeepSeek Flash, можно сменить</td>
+    </tr>
+    <tr>
+      <th scope="row">Приоритет - российский ИИ</th>
+      <td>да</td>
+      <td>да</td>
+      <td>да</td>
+      <td>нет, модель китайская; работает в российском облаке</td>
     </tr>
     <tr>
       <th scope="row">Где данные</th>
       <td>облако Сбера в России; свой контур за отдельные деньги</td>
       <td>дата-центры Яндекса в России</td>
-      <td>наш сервер; поставщику модели уходит текст диалога и вложение</td>
+      <td colspan="2">наш сервер; в облако Cloud.ru уходит текст диалога и вложение</td>
     </tr>
     <tr>
       <th scope="row">Вход через Active Directory</th>
       <td>да</td>
       <td>заявлен вход через корпоративные учётные записи, условия нужно уточнить</td>
-      <td>да</td>
+      <td colspan="2">да</td>
     </tr>
     <tr>
       <th scope="row">Срок запуска</th>
       <td>дни, плюс <span class="nw">2-3</span> недели на настройку навыков</td>
       <td>дни, плюс <span class="nw">2-3</span> недели на базу знаний</td>
-      <td><span class="nw">3-4</span> недели до пилота, <span class="nw">6-8</span> недель до рабочей версии</td>
+      <td colspan="2"><span class="nw">3-4</span> недели до пилота, <span class="nw">6-8</span> недель до рабочей версии</td>
     </tr>
   </tbody>
 </table>
 </div>
-<p class="small">Сроки настройки готовых платформ - моя оценка, поставщики их не называют.</p>
+<p class="small">Варианты 3 и 4 - одна платформа на разных моделях, поэтому большинство строк у них общие. Сроки настройки готовых платформ - моя оценка, поставщики их не называют.</p>
 </section>
 
 <section id="rost">
@@ -659,24 +793,25 @@
 
 <p>Расходы в год при нынешних ценах. Для своей платформы это запросы к модели и сервер.</p>
 <div class="tbl">
-<table class="mid">
+<table class="wide">
   <thead>
     <tr>
       <th>Сотрудников</th>
       <th class="num">GigaCowork</th>
       <th class="num">Алиса AI для бизнеса</th>
-      <th class="num">Своя платформа</th>
+      <th class="num">Своя на GigaChat</th>
+      <th class="num">Своя на DeepSeek Flash</th>
     </tr>
   </thead>
   <tbody>
-    <tr><th scope="row">60</th><td class="num">1&nbsp;250&nbsp;000&nbsp;руб.</td><td class="num">863&nbsp;280&nbsp;руб.</td><td class="num">около 250&nbsp;000&nbsp;руб.</td></tr>
-    <tr><th scope="row">100</th><td class="num">1&nbsp;250&nbsp;000&nbsp;руб.</td><td class="num">1&nbsp;438&nbsp;800&nbsp;руб.</td><td class="num">около 375&nbsp;000&nbsp;руб.</td></tr>
-    <tr><th scope="row">150</th><td class="num">по запросу</td><td class="num">2&nbsp;158&nbsp;200&nbsp;руб.</td><td class="num">около 530&nbsp;000&nbsp;руб.</td></tr>
-    <tr><th scope="row">250</th><td class="num">по запросу</td><td class="num">по заявке</td><td class="num">около 890&nbsp;000&nbsp;руб.</td></tr>
+    <tr><th scope="row">60</th><td class="num">1&nbsp;250&nbsp;000&nbsp;руб.</td><td class="num">863&nbsp;280&nbsp;руб.</td><td class="num">около 250&nbsp;000&nbsp;руб.</td><td class="num">около 130&nbsp;000&nbsp;руб.</td></tr>
+    <tr><th scope="row">100</th><td class="num">1&nbsp;250&nbsp;000&nbsp;руб.</td><td class="num">1&nbsp;438&nbsp;800&nbsp;руб.</td><td class="num">около 375&nbsp;000&nbsp;руб.</td><td class="num">около 167&nbsp;000&nbsp;руб.</td></tr>
+    <tr><th scope="row">150</th><td class="num">по запросу</td><td class="num">2&nbsp;158&nbsp;200&nbsp;руб.</td><td class="num">около 530&nbsp;000&nbsp;руб.</td><td class="num">около 215&nbsp;000&nbsp;руб.</td></tr>
+    <tr><th scope="row">250</th><td class="num">по запросу</td><td class="num">по заявке</td><td class="num">около 890&nbsp;000&nbsp;руб.</td><td class="num">около 370&nbsp;000&nbsp;руб.</td></tr>
   </tbody>
 </table>
 </div>
-<p>За три года при 60 сотрудниках выходит так: GigaCowork - 3,75&nbsp;млн&nbsp;руб. (или 1,88&nbsp;млн&nbsp;руб. с пакетом на 50 мест), Алиса - 2,59&nbsp;млн&nbsp;руб. (с акцией на первые три месяца - 2,37&nbsp;млн&nbsp;руб.), своя платформа - около 0,75&nbsp;млн&nbsp;руб.</p>
+<p>За три года при 60 сотрудниках выходит так: GigaCowork - 3,75&nbsp;млн&nbsp;руб. (или 1,88&nbsp;млн&nbsp;руб. с пакетом на 50 мест), Алиса - 2,59&nbsp;млн&nbsp;руб. (с акцией на первые три месяца - 2,37&nbsp;млн&nbsp;руб.), своя платформа на GigaChat - около 0,75&nbsp;млн&nbsp;руб., на DeepSeek Flash - около 0,39&nbsp;млн&nbsp;руб.</p>
 <p>У готовых платформ расходы растут вместе с числом мест, у своей - вместе с активностью. На всех этих размерах своя дешевле, и чем больше людей, тем заметнее разница.</p>
 </section>
 
@@ -687,20 +822,22 @@
 <div class="note">
 <p>Продлить пакет не получится: с 1 ноября 2026 года Сбер напрямую пакеты не продаёт, новые подключения идут через Cloud.ru. Поэтому тесты на нём нужно закончить до 26 января.</p>
 </div>
+<p>Для проверки DeepSeek Flash понадобится учётная запись в Cloud.ru. На такие же 800 запросов уйдёт около 300&nbsp;руб. Там же можно проверить старшую GigaChat 4, пока она бесплатна.</p>
 </section>
 
 <section id="predlozhenie">
 <h2>Что предлагаю</h2>
 
-<p>По описаниям подходят все три варианта. По деньгам своя платформа заметно дешевле, готовые быстрее запускаются и идут с поддержкой производителя. Что из этого важнее, будет видно на наших документах, поэтому предлагаю не выбирать сейчас, а провести короткий пилот.</p>
+<p>По описаниям подходят все четыре варианта. По деньгам своя платформа заметно дешевле, готовые быстрее запускаются и идут с поддержкой производителя. Что из этого важнее, будет видно на наших документах, поэтому предлагаю не выбирать сейчас, а провести короткий пилот.</p>
 <ol class="steps">
   <li><strong>До конца декабря</strong> выяснить, есть ли у компании расчётный счёт в Сбере с платным пакетом услуг, и если есть - оставить заявку на акцию GigaCowork. Условие акции должно быть выполнено до 31 декабря, включить доступ можно до 20 января. Тогда же собрать по <span class="nw">5-10</span> реальных примеров заявок на Правление и заявок на оплату счёта вместе с исходными данными.</li>
-  <li><strong>С 11 по 26 января</strong> прогнать эти примеры через GigaCowork и через собственный прототип на имеющемся пакете токенов. Если акция недоступна, у GigaCowork есть пробный доступ на 7 дней: его стоит включать, когда примеры уже собраны. Смотрим три вещи: документ в нашей структуре с первого раза, отсутствие выдуманных данных, верные суммы и реквизиты из счёта.</li>
+  <li><strong>С 11 по 26 января</strong> прогнать эти примеры через GigaCowork и через собственный прототип на двух моделях: GigaChat на имеющемся пакете токенов и DeepSeek Flash через Cloud.ru. Если акция недоступна, у GigaCowork есть пробный доступ на 7 дней: его стоит включать, когда примеры уже собраны. Смотрим три вещи: документ в нашей структуре с первого раза, отсутствие выдуманных данных, верные суммы и реквизиты из счёта.</li>
   <li><strong>К концу января</strong> выбрать вариант и согласовать бюджет.</li>
 </ol>
 <p>Как я вижу выбор заранее:</p>
 <ul>
   <li>если собственный прототип на пилоте даёт нужный результат, делаем свою платформу. Она в несколько раз дешевле в год, документ собирается строго по нашему бланку, счета сверяются автоматически, переписка хранится у нас. Плата за это - <span class="nw">6-8</span> недель до рабочей версии и поддержка своими силами;</li>
+  <li>модель для своей платформы выбираем по тому же пилоту. GigaChat - если нужна именно российская модель или она точнее на наших формах. DeepSeek Flash - если китайская модель в российском облаке допустима, а качество не хуже: она вдвое дешевле;</li>
   <li>если важнее запуститься сразу и получить готовый продукт с поддержкой Сбера, берём GigaCowork, при условии что на пилоте он справится с нашими формами. Если на старте хватит 50 мест, это 625&nbsp;тыс.&nbsp;руб. в год, на все 60 человек - 1,25&nbsp;млн&nbsp;руб.;</li>
   <li>Алиса остаётся запасным вариантом на случай, если GigaChat не устроит по качеству;</li>
   <li>если безопасность запретит передавать данные в любое облако, остаётся закрытый контур на своём оборудовании, и это бюджет другого порядка.</li>
@@ -714,6 +851,7 @@
   <li>Сколько человек реально будет пользоваться платформой в первый год: все 60 или можно начать с 50?</li>
   <li>Есть ли у «Форварда» расчётный счёт в Сбере? От этого зависит бесплатный пилот GigaCowork.</li>
   <li>Будут ли сотрудники вносить в чат персональные данные должников? Если да, вопрос размещения решают безопасность и юристы, и это сильно влияет на бюджет.</li>
+  <li>Что значит приоритет российского ИИ: нужна именно российская модель или достаточно, чтобы данные обрабатывались в России? От этого зависит, остаётся ли в выборе вариант 4.</li>
   <li>Нужен ли вход через Active Directory?</li>
   <li>Какие документы идут следующими после заявки на Правление и заявки на оплату счёта?</li>
 </ol>
@@ -725,7 +863,7 @@
 <section id="istochniki">
 <h2>Откуда цифры</h2>
 
-<p class="small">Все страницы проверены 15 декабря 2026 г.</p>
+<p class="small">Страницы проверены 15 декабря 2026 г., источники по DeepSeek и рейтинги моделей - 22 декабря.</p>
 <ul class="sources small">
   <li>GigaCowork, цены пакетов и акция: <a href="https://www.sberbank.ru/ru/s_m_business/nbs/gigacowork">sberbank.ru/ru/s_m_business/nbs/gigacowork</a></li>
   <li>GigaCowork, варианты поставки: <a href="https://cowork.ru/pricing">cowork.ru/pricing</a>; правила акции: <a href="https://cowork.ru/legal/ai_komanda_v_podarok_terms.pdf">cowork.ru/legal/ai_komanda_v_podarok_terms.pdf</a></li>
@@ -733,6 +871,10 @@
   <li>Алиса AI Про для бизнеса: <a href="https://aistudio.yandex.ru/ru/solutions/alice-ai-pro">aistudio.yandex.ru/ru/solutions/alice-ai-pro</a></li>
   <li>Модели GigaChat на Cloud.ru: <a href="https://cloud.ru/products/evolution-ai-factory/catalog-foundation-models">cloud.ru/products/evolution-ai-factory/catalog-foundation-models</a></li>
   <li>Условия GigaChat API у Сбера: <a href="https://developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs">developers.sber.ru/docs/ru/gigachat/tariffs/legal-tariffs</a></li>
+  <li>DeepSeek Flash на Cloud.ru, цена: <a href="https://cloud.ru/documents/tariffs/evolution/foundation-models">cloud.ru/documents/tariffs/evolution/foundation-models</a>; размещение: список моделей <a href="https://foundation-models.api.cloud.ru/v1/models">foundation-models.api.cloud.ru/v1/models</a> и пояснение о внутренних и внешних моделях <a href="https://cloud.ru/docs/foundation-models/ug/topics/overview__available__models">cloud.ru/docs/foundation-models/ug/topics/overview__available__models</a></li>
+  <li>DeepSeek у разработчика, цены: <a href="https://api-docs.deepseek.com/quick_start/pricing">api-docs.deepseek.com/quick_start/pricing</a>; где хранятся данные: <a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html">cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html</a></li>
+  <li>Рейтинг моделей на русском языке MERA: <a href="https://mera.a-ai.ru/ru/text/leaderboard">mera.a-ai.ru/ru/text/leaderboard</a></li>
+  <li>Тест Сбера на следование инструкциям, из публикации о GigaChat 4: <a href="https://giga.chat/blog/ru/posts/gigachat-4">giga.chat/blog/ru/posts/gigachat-4</a></li>
   <li>MWS AI Cowork, цены: «Коммерсантъ» от 14.12.2026, <a href="https://www.kommersant.ru/doc/9184981">kommersant.ru/doc/9184981</a></li>
   <li>MWS AI Cowork, обзор разработчика: <a href="https://habr.com/ru/companies/ru_mts/articles/1118466/">habr.com/ru/companies/ru_mts/articles/1118466</a></li>
   <li>Just AI Agent Platform: <a href="https://just-ai.com/agent-platform/">just-ai.com/agent-platform</a></li>
